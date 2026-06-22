@@ -35,6 +35,12 @@ import AdminAuditLogs from '@/pages/admin/audit-logs';
 import AdminEnginePage from '@/pages/admin/engine';
 import AdminFeatureFlagsPage from '@/pages/admin/feature-flags';
 import AdminSettingsHistoryPage from '@/pages/admin/settings-history';
+import AdminFinancePage from '@/pages/admin/finance';
+import AdminTreasuryPage from '@/pages/admin/treasury';
+import AdminDepositsPage from '@/pages/admin/deposits';
+import AdminWithdrawalsPage from '@/pages/admin/withdrawals';
+import AdminVipPage from '@/pages/admin/vip';
+import AdminNotificationsPage from '@/pages/admin/notifications';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -116,6 +122,24 @@ function Router() {
       </Route>
       <Route path="/admin/settings-history">
         <ProtectedRoute adminOnly><AdminSettingsHistoryPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/finance">
+        <ProtectedRoute adminOnly><AdminFinancePage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/treasury">
+        <ProtectedRoute adminOnly><AdminTreasuryPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/deposits">
+        <ProtectedRoute adminOnly><AdminDepositsPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/withdrawals">
+        <ProtectedRoute adminOnly><AdminWithdrawalsPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/vip">
+        <ProtectedRoute adminOnly><AdminVipPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/notifications">
+        <ProtectedRoute adminOnly><AdminNotificationsPage /></ProtectedRoute>
       </Route>
 
       <Route component={NotFound} />

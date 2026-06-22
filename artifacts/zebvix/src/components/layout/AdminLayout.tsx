@@ -4,7 +4,8 @@ import { useAuth } from "@/hooks/useAuth";
 import {
   LayoutDashboard, Users, ShoppingCart, Activity, Database,
   BarChart3, Settings, ShieldAlert, LogOut, Menu, ChevronRight,
-  Sun, Moon, Zap, Flag, History
+  Sun, Moon, Zap, Flag, History, TrendingUp, Vault, ArrowDownLeft,
+  ArrowUpRight, Crown, Bell
 } from "lucide-react";
 import { useTheme } from "next-themes";
 
@@ -18,12 +19,20 @@ const adminLinks = [
     { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
     { href: "/admin/trades", label: "Trades", icon: Activity },
   ]},
+  { group: "Finance", links: [
+    { href: "/admin/finance", label: "Finance Dashboard", icon: TrendingUp },
+    { href: "/admin/treasury", label: "Treasury", icon: Vault },
+    { href: "/admin/deposits", label: "Deposits", icon: ArrowDownLeft },
+    { href: "/admin/withdrawals", label: "Withdrawals", icon: ArrowUpRight },
+    { href: "/admin/vip", label: "VIP Levels", icon: Crown },
+  ]},
   { group: "Engine", links: [
     { href: "/admin/engine", label: "Engine Control", icon: Zap },
     { href: "/admin/feature-flags", label: "Feature Flags", icon: Flag },
   ]},
   { group: "Admin", links: [
     { href: "/admin/users", label: "Users", icon: Users },
+    { href: "/admin/notifications", label: "Notifications", icon: Bell },
     { href: "/admin/settings", label: "Settings", icon: Settings },
     { href: "/admin/settings-history", label: "Settings History", icon: History },
     { href: "/admin/audit-logs", label: "Audit Logs", icon: ShieldAlert },
