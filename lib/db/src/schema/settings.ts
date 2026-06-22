@@ -243,7 +243,87 @@ export const tradingSchedulesTable = pgTable("trading_schedules", {
   index("ts_symbol_status_idx").on(t.symbol, t.status),
 ]);
 
+// ─── Feature Flags ────────────────────────────────────────────────────────────
+export const featureFlagsTable = pgTable("feature_flags", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  key: text("key").notNull().unique(),
+  name: text("name").notNull(),
+  description: text("description"),
+  enabled: boolean("enabled").notNull().default(false),
+  category: text("category").notNull().default("general"),
+  rolloutPercent: integer("rollout_percent").notNull().default(100),
+  conditions: jsonb("conditions").$type<{
+    userRoles?: string[];
+    minKycLevel?: number;
+    countries?: string[];
+    environments?: string[];
+  } | null>().default(null),
+  metadata: jsonb("metadata").$type<Record<string, unknown>>().default({}),
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
+  createdBy: uuid("created_by").references(() => usersTable.id, { onDelete: "set null" }),
+  updatedBy: uuid("updated_by").references(() => usersTable.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("ff_key_idx").on(t.key),
+  index("ff_category_idx").on(t.category),
+  index("ff_enabled_idx").on(t.enabled),
+]);
+
+// ─── Settings History ─────────────────────────────────────────────────────────
+export const settingsHistoryTable = pgTable("settings_history", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  snapshot: jsonb("snapshot").$type<Record<string, unknown>>().notNull(),
+  changedFields: jsonb("changed_fields").$type<string[]>().notNull().default([]),
+  changeDescription: text("change_description"),
+  rolledBackFrom: uuid("rolled_back_from").references((): any => settingsHistoryTable.id, { onDelete: "set null" }),
+  createdBy: uuid("created_by").references(() => usersTable.id, { onDelete: "set null" }),
+  createdByEmail: text("created_by_email"),
+  ipAddress: text("ip_address"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("sh_created_at_idx").on(t.createdAt),
+  index("sh_created_by_idx").on(t.createdBy),
+]);
+
+// ─── Market Settings (extended per-market config) ─────────────────────────────
+export const marketSettingsTable = pgTable("market_settings", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  symbol: text("symbol").notNull().unique(),
+  circuitBreakerEnabled: boolean("circuit_breaker_enabled").notNull().default(true),
+  circuitBreakerPercent: decimal("circuit_breaker_percent", { precision: 6, scale: 2 }).notNull().default("25"),
+  fatFingerPercent: decimal("fat_finger_percent", { precision: 6, scale: 2 }).notNull().default("20"),
+  maxOpenOrdersPerUser: integer("max_open_orders_per_user").notNull().default(200),
+  selfTradePreventionEnabled: boolean("self_trade_prevention_enabled").notNull().default(true),
+  priceProtectionEnabled: boolean("price_protection_enabled").notNull().default(true),
+  slippageProtectionEnabled: boolean("slippage_protection_enabled").notNull().default(true),
+  tradingSchedule: jsonb("trading_schedule").$type<{
+    timezone: string;
+    sessions: Array<{ day: number; open: string; close: string }>;
+  } | null>().default(null),
+  depositConfirmations: integer("deposit_confirmations").notNull().default(1),
+  withdrawalFee: decimal("withdrawal_fee", { precision: 20, scale: 8 }).notNull().default("0"),
+  minDeposit: decimal("min_deposit", { precision: 20, scale: 8 }),
+  maxDailyWithdrawal: decimal("max_daily_withdrawal", { precision: 20, scale: 8 }),
+  networkSettings: jsonb("network_settings").$type<{
+    network: string; contractAddress?: string; explorerUrl?: string;
+  } | null>().default(null),
+  logoUrl: text("logo_url"),
+  description: text("description"),
+  tags: jsonb("tags").$type<string[]>().default([]),
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
+  createdBy: uuid("created_by").references(() => usersTable.id, { onDelete: "set null" }),
+  updatedBy: uuid("updated_by").references(() => usersTable.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index("ms_symbol_idx").on(t.symbol),
+]);
+
 export type ExchangeSettings = typeof exchangeSettingsTable.$inferSelect;
 export type AuditLog = typeof auditLogsTable.$inferSelect;
 export type CmsContent = typeof cmsContentTable.$inferSelect;
 export type UserFeeOverride = typeof userFeeOverridesTable.$inferSelect;
+export type FeatureFlag = typeof featureFlagsTable.$inferSelect;
+export type SettingsHistory = typeof settingsHistoryTable.$inferSelect;
+export type MarketSettings = typeof marketSettingsTable.$inferSelect;

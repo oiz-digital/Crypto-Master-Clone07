@@ -268,6 +268,35 @@ class TradeEngine {
   }
 
   /**
+   * Release locked balance by raw parameters (used by GTD expiry scheduler).
+   */
+  async releaseBalanceById(
+    _orderId: string,
+    userId: string,
+    _symbol: string,
+    side: "buy" | "sell",
+    qtyToRelease: number,
+    price: string,
+    market: MarketConfig,
+  ): Promise<void> {
+    const lockCoin = side === "buy" ? market.quoteCoin : market.baseCoin;
+    let releaseAmount: number;
+    if (side === "buy") {
+      releaseAmount = qtyToRelease * parseFloat(price);
+    } else {
+      releaseAmount = qtyToRelease;
+    }
+    if (releaseAmount <= 0) return;
+    await db.execute(sql`
+      UPDATE wallets SET
+        locked     = GREATEST(0, locked - ${releaseAmount.toFixed(18)}::numeric),
+        available  = available + ${releaseAmount.toFixed(18)}::numeric,
+        updated_at = NOW()
+      WHERE user_id = ${userId} AND coin = ${lockCoin} AND wallet_type = 'spot'
+    `);
+  }
+
+  /**
    * Release the locked balance when an order is cancelled.
    */
   async releaseBalance(order: BookOrder, market: MarketConfig, qtyToRelease: number): Promise<void> {

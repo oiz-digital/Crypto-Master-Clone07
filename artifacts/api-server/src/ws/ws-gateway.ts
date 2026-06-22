@@ -7,6 +7,7 @@ import type { WsInbound } from "./ws-types";
 import { eventBus } from "../engine/event-bus";
 import { orderBookRegistry } from "../engine/order-book";
 import { marketEngine } from "../engine/market-engine";
+import { settingsCache } from "../lib/settings-cache";
 import { logger } from "../lib/logger";
 
 class WsGateway {
@@ -14,6 +15,7 @@ class WsGateway {
   private sessions: Map<string, WsClientSession> = new Map();
   private heartbeatInterval: ReturnType<typeof setInterval> | null = null;
   private connectionCount = 0;
+  private globalSeq = 0;
 
   attach(server: Server): void {
     this.wss = new WebSocketServer({ server, path: "/ws" });
@@ -52,10 +54,16 @@ class WsGateway {
       "WebSocket connected",
     );
 
-    // Send welcome
+    // Send welcome with sequence
     session.send({
       type: "heartbeat",
-      data: { message: "Connected to Zebvix Exchange WebSocket", sessionId, authenticated: session.isAuthenticated },
+      data: {
+        message: "Connected to Zebvix Exchange WebSocket",
+        sessionId,
+        authenticated: session.isAuthenticated,
+        seq: ++this.globalSeq,
+        ts: Date.now(),
+      },
     });
 
     ws.on("message", (raw) => {
@@ -88,7 +96,7 @@ class WsGateway {
     switch (msg.type) {
       case "ping":
         session.lastPongAt = Date.now();
-        session.send({ type: "pong", id: msg.id });
+        session.send({ type: "pong", id: msg.id, data: { ts: Date.now(), seq: this.globalSeq } });
         break;
 
       case "auth": {
@@ -96,15 +104,19 @@ class WsGateway {
         const claims = verifyWsToken(msg.token);
         if (!claims) { session.sendError("INVALID_TOKEN", "Invalid or expired token", msg.id); return; }
         session.auth(claims);
-        session.send({ type: "auth_ok", id: msg.id, data: { userId: claims.userId } });
+        session.send({ type: "auth_ok", id: msg.id, data: { userId: claims.userId, role: claims.role } });
         break;
       }
 
       case "subscribe": {
         if (!msg.channels?.length) { session.sendError("INVALID_PARAMS", "channels required", msg.id); return; }
-        const added = session.subscribe(msg.channels);
+        // Admin channel requires admin role
+        const filteredChannels = msg.channels.filter(ch => {
+          if (ch === "admin") return session.isAdmin;
+          return true;
+        });
+        const added = session.subscribe(filteredChannels);
         session.send({ type: "subscribed", id: msg.id, channels: added });
-        // Send snapshots for newly subscribed channels
         for (const ch of added) {
           this.sendSnapshot(session, ch);
         }
@@ -184,6 +196,10 @@ class WsGateway {
             session.send({ type: "order", data: tradeMsg });
           }
         }
+        // Admin channel: all trades
+        if (session.isAdmin && session.subscriptions.has("admin")) {
+          session.send({ type: "admin_trade", data: tradeMsg });
+        }
       }
     });
 
@@ -221,6 +237,9 @@ class WsGateway {
         if (session.isAuthenticated && session.userId === evt.userId && session.subscriptions.has("orders")) {
           session.send({ type: "order", data: { ...evt, status: "cancelled" } });
         }
+        if (session.isAdmin && session.subscriptions.has("admin")) {
+          session.send({ type: "admin_order", data: { ...evt, status: "cancelled" } });
+        }
       }
     });
 
@@ -235,19 +254,33 @@ class WsGateway {
       }
     });
 
-    // Market halted
+    // Market halted → broadcast to all + admin channel
     eventBus.on("market:halted", (evt) => {
-      this.broadcast({ type: "error", error: `Market ${evt.symbol} halted: ${evt.reason}`, code: "MARKET_HALTED" });
+      const msg = { type: "market_status" as const, data: { symbol: evt.symbol, status: "halted", reason: evt.reason } };
+      this.broadcast(msg);
+      this.broadcastAdmin({ type: "engine_event", data: { event: "market_halted", ...evt, ts: Date.now() } });
     });
 
     eventBus.on("market:resumed", (evt) => {
-      this.broadcast({ type: "error", error: `Market ${evt.symbol} resumed`, code: "MARKET_RESUMED" });
+      const msg = { type: "market_status" as const, data: { symbol: evt.symbol, status: "trading" } };
+      this.broadcast(msg);
+      this.broadcastAdmin({ type: "engine_event", data: { event: "market_resumed", ...evt, ts: Date.now() } });
     });
   }
 
-  private startHeartbeat(intervalMs = 30_000): void {
+  private async startHeartbeat(): Promise<void> {
+    let intervalMs = 30_000;
+    try {
+      const settings = await settingsCache.get();
+      const wsConfig = settings.wsConfig as any;
+      if (wsConfig?.heartbeatIntervalMs && wsConfig.heartbeatIntervalMs > 5000) {
+        intervalMs = wsConfig.heartbeatIntervalMs;
+      }
+    } catch { /* use default */ }
+
     this.heartbeatInterval = setInterval(() => {
       const now = Date.now();
+      const seq = ++this.globalSeq;
       for (const [id, session] of this.sessions) {
         if (!session.isAlive()) {
           session.ws.terminate();
@@ -258,7 +291,7 @@ class WsGateway {
         if (session.ws.readyState === WebSocket.OPEN) {
           session.ws.ping();
           session.lastPingAt = now;
-          session.send({ type: "heartbeat", data: { ts: now } });
+          session.send({ type: "heartbeat", data: { ts: now, seq, connections: this.connectionCount } });
         }
       }
     }, intervalMs);
@@ -276,10 +309,33 @@ class WsGateway {
     }
   }
 
+  broadcastAdmin(msg: Omit<import("./ws-types").WsOutbound, "seq" | "ts">): void {
+    for (const session of this.sessions.values()) {
+      if (session.isAdmin && session.subscriptions.has("admin")) {
+        session.send(msg);
+      }
+    }
+  }
+
   getStats() {
+    let adminSessions = 0;
+    let authenticatedSessions = 0;
+    const channelCounts: Record<string, number> = {};
+
+    for (const session of this.sessions.values()) {
+      if (session.isAuthenticated) authenticatedSessions++;
+      if (session.isAdmin) adminSessions++;
+      for (const ch of session.subscriptions) {
+        channelCounts[ch] = (channelCounts[ch] ?? 0) + 1;
+      }
+    }
+
     return {
       wsConnections: this.connectionCount,
       sessions: this.sessions.size,
+      authenticatedSessions,
+      adminSessions,
+      channelCounts,
     };
   }
 

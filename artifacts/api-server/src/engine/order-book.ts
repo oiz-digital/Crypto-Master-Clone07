@@ -104,6 +104,11 @@ class OrderBookSide {
       .filter((l): l is PriceLevel => l !== undefined && l.orders.length > 0);
   }
 
+  clear(): void {
+    this.levels.clear();
+    this.sortedPrices.length = 0;
+  }
+
   hasOrders(priceNum: number): boolean {
     const level = this.getByPriceNum(priceNum);
     return !!level && level.orders.length > 0;
@@ -117,11 +122,6 @@ class OrderBookSide {
     let count = 0;
     for (const level of this.levels.values()) count += level.orders.length;
     return count;
-  }
-
-  clear(): void {
-    this.levels.clear();
-    this.sortedPrices = [];
   }
 }
 
@@ -271,6 +271,12 @@ export class OrderBook {
       asks: this.asks.size(),
       openOrders: this.bids.size() + this.asks.size(),
     };
+  }
+
+  clear(): void {
+    this.bids.clear();
+    this.asks.clear();
+    this.sequenceId++;
   }
 
   private computeChecksum(bids: [string, string][], asks: [string, string][]): string {

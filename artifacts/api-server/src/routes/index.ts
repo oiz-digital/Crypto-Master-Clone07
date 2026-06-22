@@ -12,6 +12,9 @@ import adminMarketRouter from "./admin-market";
 import adminWalletsRouter from "./admin-wallets";
 import adminCmsRouter from "./admin-cms";
 import adminMonitoringRouter from "./admin-monitoring";
+import adminEngineRouter from "./admin-engine";
+import adminFeatureFlagsRouter from "./admin-feature-flags";
+import adminSettingsHistoryRouter from "./admin-settings-history";
 import kycRouter from "./kyc";
 import wsRouter from "./ws";
 
@@ -30,6 +33,9 @@ router.use("/v1/admin/market", adminMarketRouter);
 router.use("/v1/admin/wallets", adminWalletsRouter);
 router.use("/v1/admin/cms", adminCmsRouter);
 router.use("/v1/admin/monitoring", adminMonitoringRouter);
+router.use("/v1/admin/engine", adminEngineRouter);
+router.use("/v1/admin/feature-flags", adminFeatureFlagsRouter);
+router.use("/v1/admin/settings-history", adminSettingsHistoryRouter);
 router.use("/v1/kyc", kycRouter);
 router.use("/v1/ws", wsRouter);
 

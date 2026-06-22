@@ -4,19 +4,30 @@ import { useAuth } from "@/hooks/useAuth";
 import {
   LayoutDashboard, Users, ShoppingCart, Activity, Database,
   BarChart3, Settings, ShieldAlert, LogOut, Menu, ChevronRight,
-  CandlestickChart, Sun, Moon
+  Sun, Moon, Zap, Flag, History
 } from "lucide-react";
 import { useTheme } from "next-themes";
 
 const adminLinks = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { href: "/admin/users", label: "Users", icon: Users },
-  { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
-  { href: "/admin/trades", label: "Trades", icon: Activity },
-  { href: "/admin/markets", label: "Markets", icon: Database },
-  { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
-  { href: "/admin/audit-logs", label: "Audit Logs", icon: ShieldAlert },
+  { group: "Overview", links: [
+    { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+    { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+  ]},
+  { group: "Exchange", links: [
+    { href: "/admin/markets", label: "Markets", icon: Database },
+    { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
+    { href: "/admin/trades", label: "Trades", icon: Activity },
+  ]},
+  { group: "Engine", links: [
+    { href: "/admin/engine", label: "Engine Control", icon: Zap },
+    { href: "/admin/feature-flags", label: "Feature Flags", icon: Flag },
+  ]},
+  { group: "Admin", links: [
+    { href: "/admin/users", label: "Users", icon: Users },
+    { href: "/admin/settings", label: "Settings", icon: Settings },
+    { href: "/admin/settings-history", label: "Settings History", icon: History },
+    { href: "/admin/audit-logs", label: "Audit Logs", icon: ShieldAlert },
+  ]},
 ];
 
 export function AdminLayout({ children }: { children: ReactNode }) {
@@ -42,29 +53,33 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-3 space-y-0.5">
-        <div className="mb-2 px-3 pt-3">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60">Management</p>
-        </div>
-        {adminLinks.map(({ href, label, icon: Icon, exact }) => {
-          const active = isActive(href, exact);
-          return (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all group ${
-                active
-                  ? "bg-primary/10 text-primary border border-primary/20"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              <Icon className="h-4 w-4 shrink-0" />
-              <span>{label}</span>
-              {active && <ChevronRight className="h-3 w-3 ml-auto text-primary/50" />}
-            </Link>
-          );
-        })}
+      <nav className="flex-1 overflow-y-auto p-3 space-y-4">
+        {adminLinks.map(({ group, links }) => (
+          <div key={group}>
+            <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60">{group}</p>
+            <div className="space-y-0.5">
+              {links.map(({ href, label, icon: Icon, exact }: any) => {
+                const active = isActive(href, exact);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setSidebarOpen(false)}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                      active
+                        ? "bg-primary/10 text-primary border border-primary/20"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>{label}</span>
+                    {active && <ChevronRight className="h-3 w-3 ml-auto text-primary/50" />}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
       <div className="p-3 border-t border-border/50 shrink-0">

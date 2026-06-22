@@ -12,7 +12,8 @@ export type WsInboundType = "subscribe" | "unsubscribe" | "auth" | "ping" | "req
 export type WsOutboundType =
   | "subscribed" | "unsubscribed" | "snapshot" | "delta"
   | "ticker" | "trade" | "order" | "wallet" | "portfolio"
-  | "notification" | "heartbeat" | "pong" | "error" | "auth_ok" | "recovery";
+  | "notification" | "heartbeat" | "pong" | "error" | "auth_ok" | "recovery"
+  | "engine_event" | "feature_flag" | "admin_trade" | "admin_order" | "market_status";
 
 export interface WsInbound {
   type: WsInboundType;

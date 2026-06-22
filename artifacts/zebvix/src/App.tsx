@@ -32,6 +32,9 @@ import AdminMarkets from '@/pages/admin/markets';
 import AdminAnalytics from '@/pages/admin/analytics';
 import AdminSettings from '@/pages/admin/settings';
 import AdminAuditLogs from '@/pages/admin/audit-logs';
+import AdminEnginePage from '@/pages/admin/engine';
+import AdminFeatureFlagsPage from '@/pages/admin/feature-flags';
+import AdminSettingsHistoryPage from '@/pages/admin/settings-history';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -104,6 +107,15 @@ function Router() {
       </Route>
       <Route path="/admin/audit-logs">
         <ProtectedRoute adminOnly><AdminAuditLogs /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/engine">
+        <ProtectedRoute adminOnly><AdminEnginePage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/feature-flags">
+        <ProtectedRoute adminOnly><AdminFeatureFlagsPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/settings-history">
+        <ProtectedRoute adminOnly><AdminSettingsHistoryPage /></ProtectedRoute>
       </Route>
 
       <Route component={NotFound} />

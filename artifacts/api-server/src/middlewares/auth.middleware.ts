@@ -4,6 +4,7 @@ import { verifyAccessToken, extractBearerToken, getUserById, touchSession } from
 export interface AuthRequest extends Request<Record<string, string>> {
   userId?: string;
   userRole?: string;
+  userEmail?: string;
   sessionId?: string;
 }
 

@@ -5,6 +5,7 @@ import { marketRegistry } from "./market-registry";
 import { marketEngine } from "./market-engine";
 import { orderBookRegistry } from "./order-book";
 import { eventBus } from "./event-bus";
+import { gtdExpiryScheduler } from "./gtd-expiry-scheduler";
 import { logger } from "../lib/logger";
 import type { BookOrder } from "./types";
 
@@ -29,6 +30,9 @@ export async function initEngine(): Promise<void> {
 
   // 5. Start DB flush for market stats
   marketEngine.startDbFlush(5_000);
+
+  // 6. Start GTD expiry scheduler
+  gtdExpiryScheduler.start(30_000);
 
   logger.info("Trading engine ready");
 }
@@ -77,6 +81,7 @@ async function loadOpenOrders(): Promise<void> {
 export function stopEngine(): void {
   marketRegistry.stopRefresh();
   marketEngine.stopDbFlush();
+  gtdExpiryScheduler.stop();
 }
 
 // Re-export engines for use throughout the app

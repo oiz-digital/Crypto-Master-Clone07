@@ -14,6 +14,7 @@ export function parseChannel(ch: string): ParsedChannel | null {
   if (ch === "portfolio") return { type: "portfolio", raw: ch };
   if (ch === "notification") return { type: "notification", raw: ch };
   if (ch === "market") return { type: "market", raw: ch };
+  if (ch === "admin") return { type: "admin" as any, raw: ch };
 
   const parts = ch.split("@");
   if (parts.length < 2) return null;
@@ -38,6 +39,7 @@ export class WsClientSession {
   userRole?: string;
   sessionId?: string;
   isAuthenticated = false;
+  get isAdmin(): boolean { return this.userRole === "admin" || this.userRole === "superadmin"; }
   subscriptions: Set<string> = new Set();
   lastSeq: number;
   lastPingAt: number = Date.now();
