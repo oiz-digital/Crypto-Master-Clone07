@@ -181,6 +181,15 @@ class RiskEngine {
     this.haltedMarkets.delete(symbol);
   }
 
+  getHaltedMarkets(): string[] {
+    return Array.from(this.haltedMarkets);
+  }
+
+  resetCircuitBreaker(symbol: string): void {
+    this.haltedMarkets.delete(symbol);
+    logger.info({ symbol }, "Circuit breaker reset by admin");
+  }
+
   private async logRisk(order: BookOrder, result: RiskCheckResult): Promise<void> {
     await db.insert(riskLogsTable).values({
       userId: order.userId,

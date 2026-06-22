@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Users, ShoppingCart, Activity, Database,
   BarChart3, Settings, ShieldAlert, LogOut, Menu, ChevronRight,
   Sun, Moon, Zap, Flag, History, TrendingUp, Vault, ArrowDownLeft,
-  ArrowUpRight, Crown, Bell
+  ArrowUpRight, Crown, Bell, Eye, Scale, Heart, Terminal, Cpu
 } from "lucide-react";
 import { useTheme } from "next-themes";
 
@@ -30,12 +30,21 @@ const adminLinks = [
     { href: "/admin/engine", label: "Engine Control", icon: Zap },
     { href: "/admin/feature-flags", label: "Feature Flags", icon: Flag },
   ]},
+  { group: "Risk & Compliance", links: [
+    { href: "/admin/risk", label: "Risk Engine", icon: ShieldAlert },
+    { href: "/admin/surveillance", label: "Surveillance", icon: Eye },
+    { href: "/admin/compliance", label: "Compliance", icon: Scale },
+  ]},
+  { group: "Operations", links: [
+    { href: "/admin/health", label: "System Health", icon: Heart },
+    { href: "/admin/system", label: "System Ops", icon: Terminal },
+  ]},
   { group: "Admin", links: [
     { href: "/admin/users", label: "Users", icon: Users },
     { href: "/admin/notifications", label: "Notifications", icon: Bell },
     { href: "/admin/settings", label: "Settings", icon: Settings },
     { href: "/admin/settings-history", label: "Settings History", icon: History },
-    { href: "/admin/audit-logs", label: "Audit Logs", icon: ShieldAlert },
+    { href: "/admin/audit-logs", label: "Audit Logs", icon: Cpu },
   ]},
 ];
 

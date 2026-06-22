@@ -41,6 +41,11 @@ import AdminDepositsPage from '@/pages/admin/deposits';
 import AdminWithdrawalsPage from '@/pages/admin/withdrawals';
 import AdminVipPage from '@/pages/admin/vip';
 import AdminNotificationsPage from '@/pages/admin/notifications';
+import AdminRiskPage from '@/pages/admin/risk';
+import AdminSurveillancePage from '@/pages/admin/surveillance';
+import AdminCompliancePage from '@/pages/admin/compliance';
+import AdminHealthPage from '@/pages/admin/health';
+import AdminSystemPage from '@/pages/admin/system';
 import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
@@ -140,6 +145,21 @@ function Router() {
       </Route>
       <Route path="/admin/notifications">
         <ProtectedRoute adminOnly><AdminNotificationsPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/risk">
+        <ProtectedRoute adminOnly><AdminRiskPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/surveillance">
+        <ProtectedRoute adminOnly><AdminSurveillancePage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/compliance">
+        <ProtectedRoute adminOnly><AdminCompliancePage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/health">
+        <ProtectedRoute adminOnly><AdminHealthPage /></ProtectedRoute>
+      </Route>
+      <Route path="/admin/system">
+        <ProtectedRoute adminOnly><AdminSystemPage /></ProtectedRoute>
       </Route>
 
       <Route component={NotFound} />

@@ -21,6 +21,11 @@ import adminDepositsRouter from "./admin-deposits";
 import adminWithdrawalsRouter from "./admin-withdrawals";
 import adminVipRouter from "./admin-vip";
 import adminNotificationsRouter from "./admin-notifications";
+import adminRiskRouter from "./admin-risk";
+import adminSurveillanceRouter from "./admin-surveillance";
+import adminComplianceRouter from "./admin-compliance";
+import adminHealthRouter from "./admin-health";
+import adminSystemRouter from "./admin-system";
 import kycRouter from "./kyc";
 import wsRouter from "./ws";
 
@@ -48,6 +53,11 @@ router.use("/v1/admin/deposits", adminDepositsRouter);
 router.use("/v1/admin/withdrawals", adminWithdrawalsRouter);
 router.use("/v1/admin/vip", adminVipRouter);
 router.use("/v1/admin/notifications", adminNotificationsRouter);
+router.use("/v1/admin/risk", adminRiskRouter);
+router.use("/v1/admin/surveillance", adminSurveillanceRouter);
+router.use("/v1/admin/compliance", adminComplianceRouter);
+router.use("/v1/admin/health", adminHealthRouter);
+router.use("/v1/admin/system", adminSystemRouter);
 router.use("/v1/kyc", kycRouter);
 router.use("/v1/ws", wsRouter);
 
