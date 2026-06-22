@@ -1,0 +1,1 @@
+- [Zebvix Exchange](zebvix-exchange.md) — full crypto exchange clone; DB schema must be pushed before first API server start; seed script needs @workspace/db + drizzle-orm in scripts/package.json

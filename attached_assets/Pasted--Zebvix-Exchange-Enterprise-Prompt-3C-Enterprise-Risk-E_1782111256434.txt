@@ -1,0 +1,602 @@
+# Zebvix Exchange Enterprise Prompt 3C
+# Enterprise Risk Engine + Monitoring + Compliance + Recovery + High Availability
+
+Continue the existing Zebvix Exchange project.
+
+Do NOT regenerate previous modules.
+
+Implement the complete Enterprise Risk Engine, Market Surveillance, Monitoring System, Recovery Engine, Compliance Center, DevOps Controls, High Availability and Enterprise Administration.
+
+Everything must be production-ready, enterprise-grade, scalable, secure, modular, configurable from the Admin Panel, and optimized for high-performance cryptocurrency exchange operations.
+
+====================================================
+RISK ENGINE
+====================================================
+
+Implement a real-time enterprise Risk Engine.
+
+Validate before every order:
+
+• Available Balance
+• Locked Balance
+• Frozen Balance
+• Wallet Status
+• Market Status
+• Symbol Status
+• Trading Enabled
+• Tick Size
+• Lot Size
+• Price Precision
+• Quantity Precision
+• Minimum Quantity
+• Maximum Quantity
+• Minimum Price
+• Maximum Price
+• Maximum Daily Orders
+• Maximum Open Orders
+• Maximum Order Value
+• Maximum Exposure
+• Maximum Position Size
+• Self Trade Prevention
+• Duplicate Order Detection
+• Fat Finger Protection
+• Circuit Breaker
+• Market Protection
+• Slippage Protection
+
+Everything configurable from Admin.
+
+====================================================
+MARKET SURVEILLANCE
+====================================================
+
+Detect
+
+• Wash Trading
+• Spoofing
+• Layering
+• Quote Stuffing
+• Pump & Dump
+• Suspicious Trading
+• Abnormal Volume
+• Abnormal Price
+• High Frequency Abuse
+• Manipulation Patterns
+
+Generate alerts.
+
+Maintain investigation logs.
+
+====================================================
+COMPLIANCE
+====================================================
+
+Architecture Ready
+
+Support
+
+KYC
+
+AML Placeholder
+
+PEP Placeholder
+
+Sanctions Placeholder
+
+Travel Rule Placeholder
+
+Risk Score
+
+Manual Review
+
+Compliance Dashboard
+
+Compliance Reports
+
+====================================================
+ADMIN RISK SETTINGS
+====================================================
+
+Admin can configure
+
+Risk Score Threshold
+
+Maximum Daily Orders
+
+Maximum Daily Withdrawals
+
+Maximum Daily Deposits
+
+Maximum Position
+
+Maximum Exposure
+
+Maximum API Requests
+
+Maximum Login Attempts
+
+Auto Freeze
+
+Auto Ban
+
+Auto Logout
+
+Circuit Breaker
+
+Price Protection
+
+Slippage %
+
+====================================================
+HEALTH MONITORING
+====================================================
+
+Monitor
+
+API
+
+Matching Engine
+
+Database
+
+Redis
+
+WebSocket
+
+Background Workers
+
+Email
+
+SMS
+
+Disk
+
+CPU
+
+RAM
+
+Network
+
+Queue
+
+====================================================
+REAL TIME DASHBOARD
+====================================================
+
+Display
+
+Online Users
+
+Active Sessions
+
+Orders Per Second
+
+Trades Per Second
+
+Messages Per Second
+
+Matching Latency
+
+API Latency
+
+Database Latency
+
+Redis Latency
+
+CPU Usage
+
+RAM Usage
+
+Disk Usage
+
+Network Traffic
+
+====================================================
+SYSTEM ALERTS
+====================================================
+
+Generate alerts for
+
+High CPU
+
+High RAM
+
+Redis Down
+
+Database Down
+
+API Down
+
+WebSocket Down
+
+Worker Failure
+
+SMTP Failure
+
+SMS Failure
+
+Matching Engine Failure
+
+Wallet Failure
+
+====================================================
+LOGGING
+====================================================
+
+Log Everything
+
+Authentication
+
+Orders
+
+Trades
+
+Wallet
+
+Ledger
+
+API
+
+WebSocket
+
+Errors
+
+Warnings
+
+Security
+
+Admin
+
+System
+
+Performance
+
+Risk Events
+
+====================================================
+AUDIT SYSTEM
+====================================================
+
+Maintain
+
+Who
+
+When
+
+What
+
+Old Value
+
+New Value
+
+IP Address
+
+Browser
+
+OS
+
+Timestamp
+
+Reason
+
+Rollback History
+
+====================================================
+BACKUP
+====================================================
+
+Support
+
+Manual Backup
+
+Automatic Backup
+
+Daily Backup
+
+Weekly Backup
+
+Monthly Backup
+
+Restore
+
+Backup Status
+
+Retention Policy
+
+====================================================
+DISASTER RECOVERY
+====================================================
+
+Support
+
+Crash Recovery
+
+Replay Engine
+
+Snapshot Recovery
+
+Database Recovery
+
+Order Book Recovery
+
+Wallet Recovery
+
+Recovery Dashboard
+
+====================================================
+HIGH AVAILABILITY
+====================================================
+
+Architecture Ready
+
+Horizontal Scaling
+
+Stateless API
+
+Redis Cluster Ready
+
+Database Read Replica Ready
+
+Database Failover Ready
+
+Load Balancer Ready
+
+Auto Scaling Ready
+
+Zero Downtime Deployment Ready
+
+====================================================
+DEVOPS
+====================================================
+
+Docker
+
+Docker Compose
+
+GitHub Actions Ready
+
+CI/CD Ready
+
+Health Checks
+
+Environment Profiles
+
+Development
+
+Testing
+
+Staging
+
+Production
+
+====================================================
+PERFORMANCE
+====================================================
+
+Optimize
+
+Memory
+
+CPU
+
+Database Queries
+
+Redis
+
+Connection Pool
+
+Prepared Statements
+
+Caching
+
+Lazy Loading
+
+Thread Management
+
+====================================================
+FEATURE FLAGS
+====================================================
+
+Everything configurable
+
+Trading
+
+Registration
+
+Deposit
+
+Withdrawal
+
+Referral
+
+KYC
+
+AI Trading
+
+Earn
+
+Margin
+
+Futures
+
+Copy Trading
+
+Maintenance
+
+====================================================
+ADMIN OPERATIONS
+====================================================
+
+Admin can
+
+Force Logout Users
+
+Freeze User
+
+Unfreeze User
+
+Freeze Market
+
+Unfreeze Market
+
+Pause Trading
+
+Resume Trading
+
+Emergency Stop
+
+Emergency Restart
+
+Broadcast Announcement
+
+Broadcast Notification
+
+View Live Sessions
+
+View Live Orders
+
+View Live Trades
+
+====================================================
+ANALYTICS
+====================================================
+
+Generate
+
+Revenue
+
+Trading Volume
+
+New Users
+
+Active Users
+
+VIP Users
+
+Retention
+
+Growth
+
+Referral
+
+Top Coins
+
+Top Traders
+
+Exchange Performance
+
+====================================================
+DATABASE
+====================================================
+
+Create
+
+risk_settings
+
+risk_logs
+
+market_surveillance
+
+compliance
+
+feature_flags
+
+system_health
+
+system_alerts
+
+performance_metrics
+
+backup_history
+
+restore_history
+
+audit_history
+
+exchange_statistics
+
+Everything
+
+UUID
+
+Indexes
+
+Foreign Keys
+
+Soft Delete
+
+====================================================
+API
+====================================================
+
+/api/v1/admin/risk
+
+/api/v1/admin/monitor
+
+/api/v1/admin/health
+
+/api/v1/admin/alerts
+
+/api/v1/admin/backup
+
+/api/v1/admin/restore
+
+/api/v1/admin/analytics
+
+/api/v1/admin/system
+
+/api/v1/admin/features
+
+/api/v1/admin/compliance
+
+Swagger
+
+OpenAPI
+
+====================================================
+SECURITY
+====================================================
+
+Enterprise Security
+
+Argon2
+
+JWT
+
+Refresh Token
+
+Rate Limiter
+
+Helmet
+
+CORS
+
+Replay Protection
+
+Input Validation
+
+Output Validation
+
+SQL Injection Protection
+
+XSS Protection
+
+CSRF Protection
+
+Security Headers
+
+====================================================
+IMPORTANT
+====================================================
+
+Generate enterprise production-quality code only.
+
+No demo code.
+
+No fake implementations.
+
+No mock business logic.
+
+Everything must be configurable from the Admin Panel with role-based permissions, audit logging, version history, rollback support, and instant configuration updates whenever possible.
+
+The complete implementation must integrate seamlessly with Prompt 1, Prompt 2, Prompt 3A, and Prompt 3B and provide a strong foundation for a global-scale cryptocurrency exchange.

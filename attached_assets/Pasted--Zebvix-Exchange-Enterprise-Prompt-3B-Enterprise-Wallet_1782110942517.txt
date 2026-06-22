@@ -1,0 +1,694 @@
+# Zebvix Exchange Enterprise Prompt 3B
+# Enterprise Wallet Engine + Treasury + Finance + Fee Engine + Admin Operations
+
+Continue the existing Zebvix Exchange project.
+
+Do NOT regenerate previous modules.
+
+Implement the complete Enterprise Wallet System, Double Entry Ledger, Treasury Management, Finance Engine, Deposit & Withdrawal Management, Fee Engine, Notification Configuration and Exchange Operations.
+
+Everything must be production-ready, modular, scalable, secure, auditable and configurable from the Admin Panel.
+
+====================================================
+ENTERPRISE WALLET ENGINE
+====================================================
+
+Create
+
+Spot Wallet
+
+Funding Wallet
+
+Earn Wallet (Future Ready)
+
+Margin Wallet (Placeholder)
+
+Futures Wallet (Placeholder)
+
+OTC Wallet (Placeholder)
+
+Merchant Wallet (Placeholder)
+
+Sub Account Wallet
+
+Internal Wallet
+
+Fee Wallet
+
+Treasury Wallet
+
+Insurance Fund Wallet
+
+System Wallet
+
+====================================================
+BALANCE TYPES
+====================================================
+
+Maintain
+
+Available Balance
+
+Locked Balance
+
+Frozen Balance
+
+Reserved Balance
+
+Pending Balance
+
+Settlement Balance
+
+Total Balance
+
+Estimated USD Value
+
+====================================================
+DOUBLE ENTRY LEDGER
+====================================================
+
+Implement complete accounting.
+
+Every transaction must create debit and credit entries.
+
+Support
+
+Deposit
+
+Withdrawal
+
+Trade
+
+Trade Fee
+
+Referral Reward
+
+Admin Credit
+
+Admin Debit
+
+Internal Transfer
+
+Wallet Transfer
+
+Refund
+
+Adjustment
+
+Settlement
+
+Ledger must never lose consistency.
+
+====================================================
+LEDGER FEATURES
+====================================================
+
+Transaction ID
+
+Reference ID
+
+Entry Type
+
+Debit
+
+Credit
+
+Balance Before
+
+Balance After
+
+Currency
+
+Fee
+
+Description
+
+Status
+
+Timestamp
+
+Created By
+
+Audit Trail
+
+====================================================
+TREASURY MANAGEMENT
+====================================================
+
+Create architecture for
+
+Hot Wallet
+
+Warm Wallet
+
+Cold Wallet
+
+Treasury Reserve
+
+Insurance Fund
+
+Revenue Wallet
+
+Fee Wallet
+
+Settlement Wallet
+
+Liquidity Wallet
+
+Admin Wallet
+
+====================================================
+TREASURY CONTROLS
+====================================================
+
+Admin can
+
+Freeze Wallet
+
+Unfreeze Wallet
+
+Rotate Wallet
+
+Move Funds
+
+Approve Transfer
+
+Reject Transfer
+
+Treasury Dashboard
+
+Treasury Logs
+
+Treasury Reports
+
+Treasury Alerts
+
+====================================================
+DEPOSIT MANAGEMENT
+====================================================
+
+Admin can configure
+
+Enable Deposit
+
+Disable Deposit
+
+Deposit Confirmation Count
+
+Minimum Deposit
+
+Maximum Deposit
+
+Maintenance Mode
+
+Supported Networks
+
+Auto Credit
+
+Manual Approval Placeholder
+
+Deposit Notifications
+
+====================================================
+WITHDRAWAL MANAGEMENT
+====================================================
+
+Admin can configure
+
+Enable Withdrawal
+
+Disable Withdrawal
+
+Minimum Withdrawal
+
+Maximum Withdrawal
+
+Daily Withdrawal Limit
+
+Withdrawal Fee
+
+Network Fee
+
+Manual Approval Threshold
+
+Auto Approval Threshold
+
+OTP Required
+
+2FA Required
+
+KYC Required
+
+Risk Review
+
+====================================================
+WITHDRAWAL SECURITY
+====================================================
+
+Support
+
+Email OTP
+
+SMS OTP
+
+Google Authenticator
+
+Passkey Placeholder
+
+Admin Approval
+
+Risk Score
+
+Address Whitelist
+
+Address Book
+
+Pending Queue
+
+Rejected Queue
+
+Completed Queue
+
+====================================================
+INTERNAL TRANSFER
+====================================================
+
+Support
+
+Spot → Funding
+
+Funding → Spot
+
+Wallet → Wallet
+
+Instant Transfer
+
+Transfer History
+
+Transfer Limits
+
+====================================================
+FEE ENGINE
+====================================================
+
+Configurable
+
+Maker Fee
+
+Taker Fee
+
+VIP Fee
+
+Referral Discount
+
+Withdrawal Fee
+
+Deposit Fee
+
+Network Fee
+
+Listing Fee
+
+Internal Transfer Fee
+
+Zero Fee Campaign
+
+Coupon Placeholder
+
+====================================================
+VIP SYSTEM
+====================================================
+
+Support
+
+VIP 0
+
+VIP 1
+
+VIP 2
+
+VIP 3
+
+VIP 4
+
+VIP 5
+
+VIP 6
+
+VIP 7
+
+VIP 8
+
+VIP 9
+
+VIP Fee Calculation
+
+====================================================
+FINANCE ENGINE
+====================================================
+
+Maintain
+
+Exchange Revenue
+
+Trading Fees
+
+Withdrawal Fees
+
+Referral Rewards
+
+Treasury Balance
+
+Daily Revenue
+
+Monthly Revenue
+
+Yearly Revenue
+
+Profit Reports
+
+Loss Reports
+
+====================================================
+ADMIN WALLET CONTROL
+====================================================
+
+Admin can
+
+Credit Wallet
+
+Debit Wallet
+
+Lock Balance
+
+Unlock Balance
+
+Freeze User
+
+Unfreeze User
+
+Reset Wallet
+
+Merge Wallet
+
+View Wallet History
+
+Download Statement
+
+====================================================
+EXCHANGE SETTINGS
+====================================================
+
+Everything configurable
+
+Default Currency
+
+Supported Currencies
+
+Supported Networks
+
+Trading Fees
+
+Withdrawal Fees
+
+Deposit Fees
+
+Referral Commission
+
+VIP Rules
+
+Settlement Rules
+
+Treasury Rules
+
+====================================================
+SMTP SETTINGS
+====================================================
+
+Configure
+
+Hostinger SMTP
+
+Custom SMTP
+
+SMTP Host
+
+SMTP Port
+
+SMTP Username
+
+SMTP Password
+
+TLS
+
+SSL
+
+Sender Name
+
+Sender Email
+
+Reply Email
+
+Test Email
+
+Templates
+
+====================================================
+SMS SETTINGS
+====================================================
+
+Configure
+
+Provider
+
+API URL
+
+API Key
+
+Sender ID
+
+OTP Length
+
+Retry
+
+Timeout
+
+Test SMS
+
+====================================================
+NOTIFICATION SETTINGS
+====================================================
+
+Configure
+
+Email
+
+SMS
+
+Browser
+
+Push
+
+Telegram Placeholder
+
+Discord Placeholder
+
+Webhook Placeholder
+
+Enable
+
+Disable
+
+Templates
+
+====================================================
+FINANCE DASHBOARD
+====================================================
+
+Show
+
+Exchange Revenue
+
+Trading Fees
+
+Wallet Balance
+
+Treasury
+
+Insurance Fund
+
+Pending Withdrawals
+
+Pending Deposits
+
+Settlement Queue
+
+Fee Revenue
+
+====================================================
+ADMIN REPORTS
+====================================================
+
+Generate
+
+Revenue Report
+
+Wallet Report
+
+Ledger Report
+
+Treasury Report
+
+Fee Report
+
+Deposit Report
+
+Withdrawal Report
+
+User Balance Report
+
+Tax Report Placeholder
+
+====================================================
+DATABASE
+====================================================
+
+Create
+
+wallets
+
+wallet_balances
+
+wallet_transactions
+
+ledger
+
+ledger_entries
+
+treasury_wallets
+
+treasury_transactions
+
+deposit_requests
+
+withdrawal_requests
+
+internal_transfers
+
+fee_settings
+
+vip_levels
+
+finance_reports
+
+exchange_finance
+
+notification_settings
+
+smtp_settings
+
+sms_settings
+
+Everything
+
+UUID
+
+Indexes
+
+Foreign Keys
+
+Soft Delete
+
+Audit Fields
+
+====================================================
+API
+====================================================
+
+/api/v1/wallet
+
+/api/v1/wallet/history
+
+/api/v1/wallet/transfer
+
+/api/v1/deposit
+
+/api/v1/withdraw
+
+/api/v1/ledger
+
+/api/v1/treasury
+
+/api/v1/admin/wallet
+
+/api/v1/admin/finance
+
+/api/v1/admin/treasury
+
+/api/v1/admin/settings
+
+Swagger
+
+OpenAPI
+
+====================================================
+AUDIT LOGS
+====================================================
+
+Log every action
+
+Wallet Credit
+
+Wallet Debit
+
+Transfer
+
+Deposit
+
+Withdrawal
+
+Fee Change
+
+Treasury Movement
+
+Admin Actions
+
+Settings Change
+
+====================================================
+PERFORMANCE
+====================================================
+
+ACID Transactions
+
+Optimistic Locking
+
+Idempotency
+
+Connection Pool
+
+Redis Cache
+
+Background Workers
+
+High Throughput
+
+Horizontal Scaling Ready
+
+====================================================
+IMPORTANT
+====================================================
+
+Generate enterprise production-quality code only.
+
+Never use mock wallets.
+
+Never use fake balances.
+
+Never lose ledger consistency.
+
+Every financial transaction must be fully auditable.
+
+All settings must be editable from the Admin Panel with role-based permissions, version history, audit logs, and immediate application where possible.
+
+The implementation must integrate seamlessly with Prompt 1, Prompt 2, and Prompt 3A and be ready for future blockchain node integration, multi-chain deposits, withdrawals, and institutional treasury management.

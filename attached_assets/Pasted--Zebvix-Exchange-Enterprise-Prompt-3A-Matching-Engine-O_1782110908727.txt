@@ -1,0 +1,496 @@
+# Zebvix Exchange Enterprise Prompt 3A
+# Matching Engine + Order Book + WebSocket + Admin Exchange Control
+
+Continue the existing Zebvix Exchange project.
+
+Do NOT regenerate previous modules.
+
+Only implement a production-grade Matching Engine, Order Book Engine, Trade Engine, Market Engine, WebSocket Gateway and complete Exchange Control Center.
+
+The implementation must be enterprise-grade, scalable, modular, secure, low-latency and production-ready.
+
+====================================================
+EXCHANGE CONTROL CENTER
+====================================================
+
+Everything must be configurable from Admin Panel.
+
+No code modification required.
+
+Changes should apply instantly whenever possible.
+
+Every setting must be stored in PostgreSQL.
+
+Cache using Redis.
+
+Maintain complete Audit Logs.
+
+Maintain Settings History.
+
+Support Rollback.
+
+Role Based Permission.
+
+====================================================
+GENERAL SETTINGS
+====================================================
+
+Exchange Name
+
+Exchange Logo
+
+Dark Logo
+
+Light Logo
+
+Favicon
+
+Primary Color
+
+Secondary Color
+
+Accent Color
+
+Website Title
+
+SEO Title
+
+SEO Description
+
+Footer
+
+Support Email
+
+Support Phone
+
+Timezone
+
+Language
+
+Currency
+
+Maintenance Mode
+
+Maintenance Message
+
+Registration Enable
+
+Login Enable
+
+Referral Enable
+
+KYC Enable
+
+Trading Enable
+
+Deposit Enable
+
+Withdrawal Enable
+
+Announcement Enable
+
+API Enable
+
+WebSocket Enable
+
+====================================================
+MARKET MANAGEMENT
+====================================================
+
+Admin can
+
+Create Coin
+
+Update Coin
+
+Delete Coin
+
+Enable Coin
+
+Disable Coin
+
+Create Trading Pair
+
+Update Pair
+
+Delete Pair
+
+Enable Pair
+
+Disable Pair
+
+Trading Schedule
+
+Trading Halt
+
+Maintenance Symbol
+
+Price Precision
+
+Quantity Precision
+
+Tick Size
+
+Lot Size
+
+Minimum Quantity
+
+Maximum Quantity
+
+Minimum Price
+
+Maximum Price
+
+Maker Fee
+
+Taker Fee
+
+Withdrawal Fee
+
+Deposit Confirmation
+
+Network Settings
+
+Coin Logo
+
+Coin Description
+
+Trading Status
+
+====================================================
+MATCHING ENGINE
+====================================================
+
+Implement enterprise architecture.
+
+Support
+
+Limit Order
+
+Market Order
+
+Stop Order
+
+Stop Limit
+
+IOC
+
+FOK
+
+GTC
+
+GTD
+
+Post Only
+
+Reduce Only Placeholder
+
+Partial Fill
+
+Full Fill
+
+Cancel Order
+
+Modify Order
+
+Self Trade Prevention
+
+Price Time Priority
+
+FIFO
+
+Atomic Matching
+
+Replay Engine
+
+Crash Recovery
+
+Recovery Queue
+
+Sequence Numbers
+
+Checksums
+
+====================================================
+ORDER BOOK
+====================================================
+
+Maintain completely in memory.
+
+Separate
+
+Bid Book
+
+Ask Book
+
+Level 1
+
+Level 2
+
+Level 3
+
+Best Bid
+
+Best Ask
+
+Spread
+
+Depth
+
+Volume
+
+Aggregated View
+
+Raw View
+
+Compressed View
+
+Snapshot
+
+Incremental Update
+
+Replay
+
+Recovery
+
+====================================================
+TRADE ENGINE
+====================================================
+
+Trade ID
+
+Execution ID
+
+Maker
+
+Taker
+
+Trade Fee
+
+Fee Coin
+
+Execution Time
+
+Trade Sequence
+
+Persist every trade.
+
+====================================================
+WEBSOCKET
+====================================================
+
+Dedicated Server.
+
+Channels
+
+ticker
+
+orderbook
+
+trade
+
+orders
+
+wallet
+
+portfolio
+
+notifications
+
+admin
+
+Heartbeat
+
+Reconnect
+
+Snapshot
+
+Recovery
+
+Compression
+
+Authentication
+
+====================================================
+HEARTBEAT
+====================================================
+
+Heartbeat ONLY for
+
+Connection Health
+
+Latency
+
+Synchronization
+
+Sequence Validation
+
+Checksum Validation
+
+Heartbeat Interval configurable.
+
+Never generate fake orders.
+
+Never generate fake liquidity.
+
+Never generate fake trades.
+
+====================================================
+ADMIN MATCHING SETTINGS
+====================================================
+
+Admin can configure
+
+Heartbeat Interval
+
+Snapshot Interval
+
+Order Book Depth
+
+Max Open Orders
+
+Max Orders Per User
+
+Max Orders Per Second
+
+Max Trades Per Second
+
+Price Protection
+
+Slippage Protection
+
+Circuit Breaker
+
+Self Trade Prevention
+
+Fat Finger Protection
+
+Market Protection
+
+Trading Halt
+
+Emergency Stop
+
+Recovery Mode
+
+Replay Mode
+
+====================================================
+ADMIN WEBSOCKET SETTINGS
+====================================================
+
+Maximum Connections
+
+Maximum Subscriptions
+
+Compression
+
+Reconnect Timeout
+
+Ping Timeout
+
+Pong Timeout
+
+Heartbeat Interval
+
+Broadcast Rate
+
+====================================================
+ADMIN API SETTINGS
+====================================================
+
+JWT Expiry
+
+Refresh Expiry
+
+Rate Limit
+
+Allowed Origins
+
+API Version
+
+API Enable
+
+API Disable
+
+Swagger Enable
+
+====================================================
+SECURITY
+====================================================
+
+JWT
+
+Refresh Token
+
+Argon2
+
+Rate Limiter
+
+SQL Injection Protection
+
+XSS Protection
+
+CSRF Protection
+
+Replay Protection
+
+Helmet
+
+CORS
+
+Audit Logs
+
+====================================================
+DATABASE
+====================================================
+
+Create
+
+exchange_settings
+
+market_settings
+
+matching_settings
+
+websocket_settings
+
+api_settings
+
+security_settings
+
+feature_flags
+
+audit_logs
+
+Everything UUID.
+
+Indexes.
+
+Foreign Keys.
+
+Soft Delete.
+
+====================================================
+PERFORMANCE
+====================================================
+
+Ultra Low Latency
+
+Event Driven
+
+Memory Optimized
+
+Horizontal Scaling Ready
+
+Docker Ready
+
+Cloud Ready
+
+Generate production-quality enterprise code only.
+
+Never generate demo code.
+
+Never generate fake market activity.
+
+Keep the architecture modular, maintainable, and future-ready.
